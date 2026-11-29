@@ -62,6 +62,9 @@ class Radar():
             ValueError: Si la distance est négative.
         """
 
+        if target_distance_m is None or isinstance(target_distance_m, bool) or not isinstance(target_distance_m, (float, int)):
+            raise ValueError("La distance doit être un flotant ou un entier")
+
         if target_distance_m<0:
             raise ValueError("La distance ne peut pas être négative")
 
