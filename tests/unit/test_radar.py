@@ -64,7 +64,10 @@ test_radar_impossible_values_list = [
     ("5","100","Les distances de detection doivent être des flotants ou des entiers"),
     (None,100,"Les distances de detection doivent être des flotants ou des entiers"),
     (10,False,"Les distances de detection doivent être des flotants ou des entiers"),
-    (10,{"name":"kévin","âge":25},"Les distances de detection doivent être des flotants ou des entiers")
+    (10,{"name":"kévin","âge":25},"Les distances de detection doivent être des flotants ou des entiers"),
+    (float("nan"),100,"Les distances de détection doivent être finies"),
+    (10,float("inf"),"Les distances de détection doivent être finies"),
+    (float("-inf"),100,"Les distances de détection doivent être finies"),
 ]
 
 @pytest.mark.parametrize("min_detection_distance_m, max_detection_distance_m, error", test_radar_impossible_values_list)
@@ -74,6 +77,9 @@ def test_radar_class_with_impossible_values(min_detection_distance_m,max_detecti
 
 test_distance_dict = {
     -1:"La distance ne peut pas être négative",
+    float("nan"):"La distance doit être finie",
+    float("inf"):"La distance doit être finie",
+    float("-inf"):"La distance doit être finie",
     0:False,
     1:True,
     20:True,

@@ -20,7 +20,12 @@ test_targets_impossible_values = [
     ("",150.0,20.0,"l'id ne peut pas être vide"),
     ("T002",-170.0,50.0, "une distance ne peut pas être négative"),
     ("T003","test",0, "la distance doit être un flottant ou un int"),
-    ("T004",70.0,{"radial velocity":-10}, "la vélocitée radiale doit être un flottant ou un int")
+    ("T004",70.0,{"radial velocity":-10}, "la vélocitée radiale doit être un flottant ou un int"),
+    ("T005",float("nan"),0, "une distance doit être finie"),
+    ("T006",float("inf"),0, "une distance doit être finie"),
+    ("T007",float("-inf"),0, "une distance doit être finie"),
+    ("T008",70.0,float("nan"), "la vélocité radiale doit être finie"),
+    ("T009",70.0,float("inf"), "la vélocité radiale doit être finie"),
 ]
 
 @pytest.mark.parametrize("target_id, target_distance_m, radial_velocity_m_s, error", test_targets_impossible_values)
@@ -46,6 +51,9 @@ test_moving_target_fail_list = [
     ("T001",100.0,-10.0,-3,"Une durée ne peut pas être négative"),
     ("T001",20.0,-10.0,3,"La destination ne peut pas être négative"),
     ("T001",100.0,-10.0,"3","Une durée doit être exprimée en entier ou en flotant"),
+    ("T001",100.0,-10.0,float("nan"),"Une durée doit être finie"),
+    ("T001",100.0,-10.0,float("inf"),"Une durée doit être finie"),
+    ("T001",100.0,-10.0,float("-inf"),"Une durée doit être finie"),
 ]
 
 @pytest.mark.parametrize("target_id, target_distance_m, radial_velocity_m_s, duration_s, error", test_moving_target_fail_list)

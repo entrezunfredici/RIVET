@@ -1,3 +1,4 @@
+import math
 from .target import Target
 
 min_detection_distance_m  = 1
@@ -41,6 +42,8 @@ class Radar():
         for detection_distance in [min_detection_distance_m, max_detection_distance_m]:
             if detection_distance is None or isinstance(detection_distance, bool) or not isinstance(detection_distance, (float, int)):
                 raise ValueError("Les distances de detection doivent être des flotants ou des entiers")
+        if not math.isfinite(min_detection_distance_m) or not math.isfinite(max_detection_distance_m):
+            raise ValueError("Les distances de détection doivent être finies")
         if min_detection_distance_m<0 or max_detection_distance_m<0:
             raise ValueError("une distance de détection ne peut pas être négative")
         if min_detection_distance_m>=max_detection_distance_m: 
@@ -59,11 +62,14 @@ class Radar():
             bool: True si la cible est détectable, False sinon.
 
         Raises:
-            ValueError: Si la distance est négative.
+            ValueError: Si la distance est négative ou non finie.
         """
 
         if target_distance_m is None or isinstance(target_distance_m, bool) or not isinstance(target_distance_m, (float, int)):
             raise ValueError("La distance doit être un flotant ou un entier")
+
+        if not math.isfinite(target_distance_m):
+            raise ValueError("La distance doit être finie")
 
         if target_distance_m<0:
             raise ValueError("La distance ne peut pas être négative")

@@ -1,8 +1,9 @@
 from .radar import Radar
+from .sensors import DistanceSensor
 
 class RadarMonitor():
 
-    def __init__(self, radar_instance: Radar, radar_sensor):
+    def __init__(self, radar_instance: Radar, radar_sensor: DistanceSensor):
         self.radar_instance = radar_instance
         self.radar_sensor = radar_sensor
 

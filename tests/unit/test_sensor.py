@@ -33,7 +33,10 @@ def test_create_SimulatedDistanceSensor_with_value(distance_m):
 test_false_values_list = [
     ("150","La distance doit être un flottant ou un int"),
     (None,"La distance doit être un flottant ou un int"),
-    (-250.0,"Une distance ne peut pas être négative")
+    (-250.0,"Une distance ne peut pas être négative"),
+    (float("nan"),"Une distance doit être finie"),
+    (float("inf"),"Une distance doit être finie"),
+    (float("-inf"),"Une distance doit être finie"),
 ]
 
 @pytest.mark.parametrize("distance_m, error", test_false_values_list)
