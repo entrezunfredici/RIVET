@@ -14,7 +14,7 @@ test_targets_list = [
         "not_detected": [0, 0.5, 200.1],
         "count": 4
     }),
-    ([10, -1, 50], "La distance ne peut pas être négative"),
+    ([10, -1, 50], "Une distance ne peut pas être négative"),
     ([0, 0.5, 0.5, 1, 1, 50, 50, 199.9, 200, 200.1],{
         "detected": [1, 1, 50, 50, 199.9, 200],
         "not_detected": [0, 0.5, 0.5, 200.1],
@@ -57,17 +57,17 @@ def test_radar_class_with_value(min_detection_distance_m,max_detection_distance_
     assert test_radar.max_detection_distance_m == max_detection_distance_m
 
 test_radar_impossible_values_list = [
-    (-5,200,"une distance de détection ne peut pas être négative"),
-    (10,-5,"une distance de détection ne peut pas être négative"),
+    (-5,200,"Une distance ne peut pas être négative"),
+    (10,-5,"Une distance ne peut pas être négative"),
     (100,100,"La distance de detection maximale doit être strictement superieur a celle de détection minimale"),
     (300,100,"La distance de detection maximale doit être strictement superieur a celle de détection minimale"),
-    ("5","100","Les distances de detection doivent être des flotants ou des entiers"),
-    (None,100,"Les distances de detection doivent être des flotants ou des entiers"),
-    (10,False,"Les distances de detection doivent être des flotants ou des entiers"),
-    (10,{"name":"kévin","âge":25},"Les distances de detection doivent être des flotants ou des entiers"),
-    (float("nan"),100,"Les distances de détection doivent être finies"),
-    (10,float("inf"),"Les distances de détection doivent être finies"),
-    (float("-inf"),100,"Les distances de détection doivent être finies"),
+    ("5","100","Une distance doit être un flottant ou un int"),
+    (None,100,"Une distance doit être un flottant ou un int"),
+    (10,False,"Une distance doit être un flottant ou un int"),
+    (10,{"name":"kévin","âge":25},"Une distance doit être un flottant ou un int"),
+    (float("nan"),100,"Une distance doit être finie"),
+    (10,float("inf"),"Une distance doit être finie"),
+    (float("-inf"),100,"Une distance doit être finie"),
 ]
 
 @pytest.mark.parametrize("min_detection_distance_m, max_detection_distance_m, error", test_radar_impossible_values_list)
@@ -76,10 +76,10 @@ def test_radar_class_with_impossible_values(min_detection_distance_m,max_detecti
         Radar(min_detection_distance_m, max_detection_distance_m)
 
 test_distance_dict = {
-    -1:"La distance ne peut pas être négative",
-    float("nan"):"La distance doit être finie",
-    float("inf"):"La distance doit être finie",
-    float("-inf"):"La distance doit être finie",
+    -1:"Une distance ne peut pas être négative",
+    float("nan"):"Une distance doit être finie",
+    float("inf"):"Une distance doit être finie",
+    float("-inf"):"Une distance doit être finie",
     0:False,
     1:True,
     20:True,
@@ -121,7 +121,7 @@ def test_is_radar_is_independant(radar_1, radar_2, change_max_detection_distance
 
 test_multiple_radar_values_list = [
     (5,100,{
-        -1:"La distance ne peut pas être négative",
+        -1:"Une distance ne peut pas être négative",
         0:False,
         1:False,
         5:True,
@@ -134,7 +134,7 @@ test_multiple_radar_values_list = [
         200.1:False
     }),
     (10,500,{
-        -1:"La distance ne peut pas être négative",
+        -1:"Une distance ne peut pas être négative",
         0:False,
         1:False,
         20:True,
@@ -147,7 +147,7 @@ test_multiple_radar_values_list = [
         200.1:True
     }),
     (0.5,50,{
-        -1:"La distance ne peut pas être négative",
+        -1:"Une distance ne peut pas être négative",
         0:False,
         1:True,
         20:True,

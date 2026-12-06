@@ -29,9 +29,9 @@ test_monitor_failed_sensor_list = [
     (radar_config, ConnectionError("Capteur déconnecté"), ConnectionError, "Capteur déconnecté"),
     (radar_config, OSError("Erreur matérielle"), OSError, "Erreur matérielle"),
     # valeurs invalides renvoyées par le capteur
-    (radar_config, -1, ValueError, "La distance ne peut pas être négative"),
-    (radar_config, None, ValueError, "La distance doit être un flotant ou un entier"),
-    (radar_config, "150", ValueError, "La distance doit être un flotant ou un entier"),
+    (radar_config, -1, ValueError, "Une distance ne peut pas être négative"),
+    (radar_config, None, ValueError, "Une distance doit être un flottant ou un int"),
+    (radar_config, "150", ValueError, "Une distance doit être un flottant ou un int"),
 ]
 
 @pytest.mark.parametrize("radar,sensor_result,error,message", test_monitor_failed_sensor_list)
