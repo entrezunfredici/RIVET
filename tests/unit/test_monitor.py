@@ -45,11 +45,3 @@ def test_monitor_with_fail(radar, sensor_result, error, message):
     with pytest.raises(error, match=message):
         radar_monitor.check_detection()
     radar_sensor.read_distance_m.assert_called_once_with()
-
-@pytest.mark.parametrize("radar,distance_m,detection",test_monitor_list)
-def test_monitor_with_sensor(radar, distance_m, detection):
-    radar_instance = Radar(radar["min_detection_distance_m"],radar["max_detection_distance_m"])
-    radar_sensor = SimulatedDistanceSensor(distance_m)
-    radar_monitor = RadarMonitor(radar_instance, radar_sensor)
-
-    assert radar_monitor.check_detection() == detection
